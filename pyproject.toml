@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "renewal-elf"
+version = "0.1.0"
+description = "Renewal Elf (갱신 요정) — a personal renewal agent that lives on a Fly.io Sprite and calls a Sprites connector without ever holding the key."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []  # standard library only (tomllib is 3.11+)
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+renewal-elf = "renewal_elf.cli:main"
+
+[tool.setuptools]
+packages = ["renewal_elf"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

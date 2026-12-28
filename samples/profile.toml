@@ -1,0 +1,17 @@
+# 갱신 요정 프로필 — 이 파일 한 줄이면 같은 견적의 판단이 달라진다.
+
+[user]
+name = "demo_user"
+role = "총무·구매"
+recipient_email = "owner@example.com"   # 결재 요청을 받을 본인 메일 (데모용 자리표시자)
+
+[connector]
+provider = "agentmail"                  # agentmail | github
+agent_inbox = "renewal-elf@agentmail.to" # AgentMail 커넥터에 연결한 인박스 ID (주소)
+# github_repo = "your-org/renewal-elf-approvals"   # provider = "github" 일 때
+
+[policy]
+approval_limit_krw = 20000000   # 연간 계약 금액이 이 값을 넘으면 ASK (사람이 정할 일)
+price_tolerance_pct = 2.0       # 단가 허용치(%). 0.5 로 바꾸면 +0.75% 견적도 ACT
+notice_days = 60                # 자동연장 통지기한(일)
+max_penalty_pct = 10.0          # 사내 위약금 상한(%) — 문서·표시용

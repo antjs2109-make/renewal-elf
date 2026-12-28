@@ -1,0 +1,18 @@
+# python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+coverage.xml
+htmlcov/
+
+# build / local artifacts
+build/
+dist/
+*.egg-info/
+reports/
+
+# local backups
+*.bak-*
