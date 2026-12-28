@@ -16,7 +16,7 @@
 ## 1. 핵심 5줄 요약
 
 1. **무엇**: Fly.io **Hack-mas 2026** — "개인 AI 에이전트"를 **Sprite**(하드웨어 격리된 Linux 컴퓨터) 위에 올리고, **Sprites connector ≥1개**를 쓰는 해커톤. 기간 2026-12-26(토) ~ 2027-01-01(금) PST.
-2. **자격**: "Developers everywhere are welcome to submit **1 entry**" — 개인·비학생·한국 모두 가능(제외 지역 목록에 한국 없음). **Fly.io 계정 1개 필수**("Create it yourself or ask a coding agent to do it for you"). AI 도구 사용 허용. **프로젝트는 Hack-mas 기간 안에 빌드**(`Your project must be built during Hack-mas`). 1인 1작품.
+2. **자격**: "Developers everywhere are welcome, and you can submit **multiple projects**" (2026-12-28 규정 변경 확인 — 이전 "submit 1 entry"에서 바뀜, 프로젝트별 별도 제출) — 개인·비학생·한국 모두 가능(제외 지역 목록에 한국 없음). **Fly.io 계정 1개 필수**("Create it yourself or ask a coding agent to do it for you"). AI 도구 사용 허용. **프로젝트는 Hack-mas 기간 안에 빌드**(`Your project must be built during Hack-mas`).
 3. **카드/비용**: 규정상 요구는 **계정**까지 — 카드는 필수 아님. Free 플랜은 첫 가입 시 **카드 없이 $1 웰컴 크레딧**, 카드를 넣으면 매월 **$5 Free 플랜 크레딧**(`Card required for the monthly $5`). Hack-mas 문구: `your hackathon compute is on us with Fly's Free plan`. Free 한도: **Sprite 3개 · Machine 3개 · 사용자 1명**.
 4. **제출 방법**: ① Sprite 위 에이전트 + 커넥터 1개 이상으로 빌드 → ② **X · Bluesky · LinkedIn · Reddit 중 한 곳**에 짧은 데모와 함께 게시하며 **@flydotio 태그**(영상 데모는 "bonus points", 점수에는 영향 없다고 명시) → ③ **12/26부터** 코드 링크 + 데모 링크 + 1~2문장 설명을 제출. 마감 **2027-01-01 23:59 PST = 2027-01-02 16:59 KST**. 수상은 **1/4~1/7 이메일** 발표.
 5. **상금**: Grand **$2,500** · Second **$1,500** · **Ugliest Sweater $1,000**(interface·design·concept이 가장 멋지게 촌스러운 에이전트) + 파트너상 **Box $1,500** · Pinecone AirPods Pro 3 · WorkOS M5Stack StopWatch · Deepgram Startup Program 합격 + 상위 100팀 스티커. 매일 새 파트너·챌린지가 12/26부터 공개.
@@ -33,7 +33,7 @@
 | 계정 | "You need a Fly.io account to enter. Create it yourself or ask a coding agent to do it for you." |
 | AI 도구 | "Use any AI tools you like to help you build." |
 | 제출물 | "Each submission needs a link to your code, a demo, and a short description of what your agent does." |
-| 인원/횟수 | "Developers everywhere are welcome to submit 1 entry." / "Everyone can submit just one entry to Hack-mas. Otherwise, coal for you!" |
+| 인원/횟수 | **2026-12-28 현재**(fly.io/hackmas.md 재확인): "Developers everywhere are welcome, and you can submit multiple projects." / FAQ "Can I submit more than one project? Yes. You can submit multiple projects to Hack-mas. Send a separate submission for each one." (12/26 이전 원문: "submit 1 entry" / "Everyone can submit just one entry to Hack-mas. Otherwise, coal for you!") |
 | 약관 | "Projects have to follow the Fly.io terms of service." |
 | 데모 게시 | "Post your agent on X, Bluesky, LinkedIn, or Reddit with a short demo, and tag us @flydotio. (Video demos always earn “bonus points,” but won’t actually affect your score.)" |
 | 제출 | "Starting Dec 26th, send us a link to your code and your demo, along with a sentence or two about what your agent does, before midnight PST on Friday, January 1." |

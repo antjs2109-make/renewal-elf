@@ -6,10 +6,10 @@
 | 기간 / 마감 | 2026-12-26 17:00 KST 시작 ~ **2027-01-02 16:59 KST** (2027-01-01 23:59 PST) |
 | 작품명 | **Renewal Elf (갱신 요정)** — "an elf on your shelf (Sprite)" |
 | 한 줄 | A personal renewal agent on a Fly.io Sprite that stays silent unless the numbers changed — and sends the approval email through the AgentMail Sprites connector only after you approve. |
-| 참가 | 1인 — demo_user (총무·구매 실무자, 개인 자격, 대한민국) · **1인 1작품** |
-| 저장소(예정) | `https://github.com/<account>/renewal-elf` (공개 push는 **12/26 17:00 KST 이후** — 규정 §"built during Hack-mas") |
-| 상태 | **로컬 MVP 완성 (12-26 in-window 보안 패치 반영)** — `pytest` 75 passed · `demo` 6/6 PASS · 외부 효과 0건 · 연결은 시뮬레이션 · 공개 모드 `/state.json` 404 |
-| 남은 사람 작업 | ① Fly.io 가입 ② AgentMail API 키 → 커넥터 연결 ③ 공개 저장소 push ④ 데모 영상 ⑤ X 게시 ⑥ 제출 폼 |
+| 참가 | 1인 — demo_user (총무·구매 실무자, 개인 자격, 대한민국) · **2026-12-28 규정 변경: 여러 프로젝트 제출 허용** (이 제출은 1건) |
+| 저장소 | **공개 완료**: `https://github.com/antjs2109-make/renewal-elf` (public · MIT · master · 첫 공개 커밋 2026-12-28 20:49 KST — 대회 기간 내) |
+| 상태 | **공개 저장소 push 완료** · 로컬 MVP 완성 (12-26 in-window 보안 패치 반영) — `pytest` 75 passed · `demo` 6/6 PASS · 외부 효과 0건 · 연결은 시뮬레이션 · 공개 모드 `/state.json` 404 |
+| 남은 사람 작업 | ① Fly.io 가입 ② Sprites 배포 + AgentMail 커넥터 연결 (→ Q8 데모 URL) ③ X 게시 `@flydotio` (→ Q9) ④ (선택) 데모 영상 ⑤ 제출 폼 제출 (10문항, 마감 2027-01-02 16:59 KST) |
 
 규정 검증 원문·출처: [`RULES_VERIFIED.md`](RULES_VERIFIED.md)
 
@@ -41,7 +41,7 @@
 | AI 도구 허용 | 사용 가능 | — |
 | 제출물 3종 | ① 코드 링크 ② 데모 링크 ③ 1~2문장 설명 | §1, §4, §5 |
 | 데모 게시 + @flydotio 태그 | X 게시 초안(§3) · 영상(§4) | 게시는 사용자/메인 승인 후 |
-| 1인 1작품 | 이 작품 1개만 제출 | — |
+| 제출 횟수 | 2026-12-28 규정 변경: "you can submit multiple projects — send a separate submission for each one" (이 응답은 1건) | — |
 | Fly.io ToS | 위반 요소 없음(유료 결제·과금 유발 기능 없음) | — |
 
 ---
@@ -231,7 +231,8 @@ fly sprites info -o <org> renewal-elf     # URL 확인: https://http--renewal-el
 
 ## 8. 남은 블로커 / 미확정
 
-1. **제출 폼 링크 미공개**(12/26 공개 예정) — 12/26에 `fly.io/hackmas/`에서 확인. 문의: `customer-success@email.fly.io`.
+1. **제출 폼(공개됨, 2026-12-28 재확인)**: https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform — 10문항(필수 8·선택 2, 전부 주관식), 로그인 불요. 문의: `customer-success@email.fly.io`.
 2. **Fly.io 가입·커넥터 연결·라이브 발송 검증** — 가입/로그인/카드/외부 발송은 이 작업에서 금지되어 시뮬레이션까지만 확인. 커넥터 게이트웨이 list의 실제 JSON 필드명도 그때 확정된다(현재는 문서 기반 방어적 파싱).
 3. **AgentMail 계정/키** — BYOK. 무료 티어 여부는 가입 시점 확인 필요(대안: `provider = "github"` 커넥터로 이슈 생성 — GitHub OAuth는 계정만 있으면 됨).
 4. **매일 챌린지·파트너 조건** — 12/26부터 공개, 그날그날 확인.
+5. **규정 변경(2026-12-28)**: "you can submit multiple projects — send a separate submission for each one" (1인 1작품 제한 해제).

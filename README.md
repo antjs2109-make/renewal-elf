@@ -204,7 +204,7 @@ fly sprites services register -o <org> -s renewal-elf http --port 8080 -- \
   messages via the same connector).
 - The live connector path is coded and unit-tested against a fake opener, but **live verification
   needs a Fly.io account + an AgentMail key** (both are human steps; not done in this offline build).
-- One entry per developer — this is our single Hack-mas entry (per official rules).
+- Rule update (2026-12-28): "you can submit multiple projects" — each project needs its own submission form. This repo is one Hack-mas submission.
 
 ## Lineage & license
 
