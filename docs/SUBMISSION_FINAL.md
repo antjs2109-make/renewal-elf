@@ -124,18 +124,26 @@ Body: Supplier renewal quotes (printer rental, maintenance, furniture leasing) a
 
 ---
 
-## 5. 제출 폼에 넣을 값 (붙여넣기용)
+## 5. 제출 폼에 넣을 값 (붙여넣기용 — 10문항 실측 2026-12-30)
 
-| 필드(예상) | 값 |
-| --- | --- |
-| Project name | `Renewal Elf (갱신 요정)` |
-| One-liner | `An elf on your shelf (Sprite) — it only rings the bell when the renewal numbers actually change.` |
-| Description (1–2 sentences) | §1의 "Short description" 문단 |
-| Code link | `https://github.com/<account>/renewal-elf` |
-| Demo link | `<DEMO_URL>` (≤90초 영상) |
-| Social post link | `<X_POST_URL>` (게시 후) |
-| Built with | Fly.io Sprites 2 · Sprites connector (AgentMail) · Python stdlib |
-| Team size / Country | 1 / 대한민국 (제외 지역 목록 해당 없음) |
+> 공식 폼의 10문항을 2026-12-30 13:32 KST에 비로그인 HTML로 재확인: 전부 주관식, 필수 8·선택 2, 로그인 불요, 파일 업로드 없음.
+
+| # | 폼 질문(원문) | 필수 | 최종 넣을 값 |
+| ---: | --- | --- | --- |
+| 1 | Your name | 필수 | 참가자 본인 영문 이름 |
+| 2 | Email address | 필수 | 수상 안내 받을 본인 메일 |
+| 3 | The email on your Fly.io account, if it's different from the one above | 선택 | Fly.io 가입 메일이 2번과 같으면 비움 |
+| 4 | What is your agent called? | 필수 | `Renewal Elf` |
+| 5 | What does your agent do? A sentence or two is perfect. | 필수 | §1 Short description (영문 2문장, 506자) |
+| 6 | Which Sprites connector (or connectors) did you use? | 필수 | `AgentMail` (실제 연결·호출한 이름과 일치해야 함 · GitHub 대안이면 `GitHub`) |
+| 7 | Link to your code (public github repo) | 필수 | `https://github.com/antjs2109-make/renewal-elf` (PUBLIC · 비로그인 200) |
+| 8 | Link to your demo (tell your agent to make the url public) | 필수 | `<DEMO_URL>` — 공개 Sprite 대시보드 URL(배포 후) 또는 90초 영상 링크 |
+| 9 | Link to your post on X, Bluesky, LinkedIn, or Reddit (the one where you tagged @flydotio) | 필수 | `<POST_URL>` — §3 게시 후 (게시는 참가자 승인 필요) |
+| 10 | Is there anything else you'd like the judges to know? | 선택 | Block E (75 tests · `<VIDEO_URL>` 치환, 영상 없으면 마지막 문장 삭제) |
+
+- One-liner (참고 · 폼에 별도 칸 없음): `An elf on your shelf (Sprite) — it only rings the bell when the renewal numbers actually change.`
+- Built with: Fly.io Sprites 2 · Sprites connector (AgentMail) · Python stdlib · Team size 1 · Country 대한민국(제외 지역 목록 해당 없음)
+- Block A(5번)·Block D(6번)·Block E(10번) 정본: 제출 준비 팩(`hackmas_renewal_elf_ready_20261226.md`) §2.6.
 
 ---
 
@@ -231,7 +239,7 @@ fly sprites info -o <org> renewal-elf     # URL 확인: https://http--renewal-el
 
 ## 8. 남은 블로커 / 미확정
 
-1. **제출 폼(공개됨, 2026-12-28 재확인)**: https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform — 10문항(필수 8·선택 2, 전부 주관식), 로그인 불요. 문의: `customer-success@email.fly.io`.
+1. **제출 폼(2026-12-30 13:32 KST 재확인 · 응답 접수 중)**: https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform — 10문항(필수 8·선택 2, 전부 주관식), 로그인 불요, 파일 업로드 없음(§5 표). 문의: `customer-success@email.fly.io`.
 2. **Fly.io 가입·커넥터 연결·라이브 발송 검증** — 가입/로그인/카드/외부 발송은 이 작업에서 금지되어 시뮬레이션까지만 확인. 커넥터 게이트웨이 list의 실제 JSON 필드명도 그때 확정된다(현재는 문서 기반 방어적 파싱).
 3. **AgentMail 계정/키** — BYOK. 무료 티어 여부는 가입 시점 확인 필요(대안: `provider = "github"` 커넥터로 이슈 생성 — GitHub OAuth는 계정만 있으면 됨).
 4. **매일 챌린지·파트너 조건** — 12/26부터 공개, 그날그날 확인.
