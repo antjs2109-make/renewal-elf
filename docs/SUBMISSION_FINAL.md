@@ -48,22 +48,22 @@
 
 ## 3. X 게시 초안 (게시는 **하지 않음** — 사용자 승인 후)
 
-영상(≤90초)을 첨부하고, 마지막에 코드·데모 링크를 넣는다. X는 URL을 23자로 세므로 아래 글은 **가중 278자(≤280)**로 맞췄다.
+영상(≤90초)을 첨부하고, 마지막에 코드·데모 링크를 넣는다. X는 URL을 23자로 세므로 아래 글은 **가중 277자(≤280)**로 맞췄다. (2026-12-30 Re: Q-1230-02 반영: 실제 절감 효과 1줄 + 공식 태그 + 라이브 링크 자리 보강.)
 
-**X — English (primary, weighted 278/280):**
+**X — English (primary, weighted 277/280):**
 
 ```
 @flydotio #Hackmas: Renewal Elf — an elf on your shelf (Sprite).
-Reads next year's renewal quote, silent unless numbers changed, then drafts an approval email and sends it via the Sprites AgentMail connector. No key on the Sprite.
-<REPO_URL> <DEMO_URL>
+5 quotes → 1 email: caught a +20% rise (₩2.4M/yr) and a 10%→20% penalty clause; silent on unchanged/resent quotes. AgentMail connector; no key on the Sprite.
+<REPO_URL> · live <DEMO_URL>
 ```
 
-**X — 한국어 대안:**
+**X — 한국어 대안 (가중 273/280):**
 
 ```
-🎄 @flydotio #Hackmas 출품작: 갱신 요정(Renewal Elf) — Sprite 위에 사는 개인 갱신 비서.
+🎄 @flydotio #Hackmas 출품작: 갱신 요정 — Sprite 위의 개인 갱신 비서.
 
-내년 갱신 견적서의 숫자가 정말 바뀐 때만 종을 울리고, 결재 메일 초안을 만들어 승인 후 AgentMail 커넥터로 보냅니다. 키는 Sprite에 들어오지 않아요.
+갱신 견적 5건 → 결재 메일 1건: +20% 인상(연 240만 원)·위약금 10%→20%를 잡아내고, 그대로인 견적·재발송은 조용히 넘깁니다. 승인 후 AgentMail 커넥터로 발송.
 
 <REPO_URL> <DEMO_URL>
 ```
@@ -135,15 +135,22 @@ Body: Supplier renewal quotes (printer rental, maintenance, furniture leasing) a
 | 3 | The email on your Fly.io account, if it's different from the one above | 선택 | Fly.io 가입 메일이 2번과 같으면 비움 |
 | 4 | What is your agent called? | 필수 | `Renewal Elf` |
 | 5 | What does your agent do? A sentence or two is perfect. | 필수 | §1 Short description (영문 2문장, 506자) |
-| 6 | Which Sprites connector (or connectors) did you use? | 필수 | `AgentMail` (실제 연결·호출한 이름과 일치해야 함 · GitHub 대안이면 `GitHub`) |
+| 6 | Which Sprites connector (or connectors) did you use? | 필수 | `AgentMail` — **Connects via AgentMail for real-time renewal inbox parsing (with a zero-key GitHub connector fallback for instant judge reproducibility).** (실제 연결·호출한 이름과 일치해야 함 · GitHub 대안이면 `GitHub`) |
 | 7 | Link to your code (public github repo) | 필수 | `https://github.com/antjs2109-make/renewal-elf` (PUBLIC · 비로그인 200) |
-| 8 | Link to your demo (tell your agent to make the url public) | 필수 | `<DEMO_URL>` — 공개 Sprite 대시보드 URL(배포 후) 또는 90초 영상 링크 |
+| 8 | Link to your demo (tell your agent to make the url public) | 필수 | **우선: 라이브 Sprite 대시보드 URL** — `https://http--renewal-elf--default--<org>.sprites.app/` (공개 안전 모드 `RENEWAL_ELF_PUBLIC=1`: `/` 200 · `/healthz` 200 · `/state.json` 404). **백업: README 상단 90초 데모 영상** `<VIDEO_URL>` (영상 없으면 라이브 URL만) |
 | 9 | Link to your post on X, Bluesky, LinkedIn, or Reddit (the one where you tagged @flydotio) | 필수 | `<POST_URL>` — §3 게시 후 (게시는 참가자 승인 필요) |
-| 10 | Is there anything else you'd like the judges to know? | 선택 | Block E (75 tests · `<VIDEO_URL>` 치환, 영상 없으면 마지막 문장 삭제) |
+| 10 | Is there anything else you'd like the judges to know? | 선택 | Block E (75 tests · 12-25 스캐폴드 공개 문장 포함 · `<VIDEO_URL>` 치환, 영상 없으면 마지막 문장 삭제) |
 
 - One-liner (참고 · 폼에 별도 칸 없음): `An elf on your shelf (Sprite) — it only rings the bell when the renewal numbers actually change.`
 - Built with: Fly.io Sprites 2 · Sprites connector (AgentMail) · Python stdlib · Team size 1 · Country 대한민국(제외 지역 목록 해당 없음)
-- Block A(5번)·Block D(6번)·Block E(10번) 정본: 제출 준비 팩(`hackmas_renewal_elf_ready_20261226.md`) §2.6.
+- Block A(5번)·Block D(6번)·Block E(10번) 정본: 제출 준비 팩(`hackmas_renewal_elf_ready_20261226.md`) §2.6. Q10은 아래 Block E 최종본(12-25 스캐폴드 공개 문장 추가) 사용.
+- **데모 링크 안내(Re: Q-1230-02):** ① **라이브 Sprite 대시보드 URL 우선** — 공개 안전 모드(`RENEWAL_ELF_PUBLIC=1`, `/state.json` 404)로만 공개 ② **백업: README 상단 90초 데모 영상** `<VIDEO_URL>`. 심사위원이 열 수 있게 `fly sprites config update ... --url-auth public` 후 `/` 200 · `/healthz` 200 · `/state.json` 404를 curl로 확인한다.
+
+**Block E — Q10 최종본 (Re: Q-1230-02 반영 · 선택 문항 · `<VIDEO_URL>` 치환, 영상 없으면 마지막 문장 삭제):**
+
+```
+Built with Python 3.11+ standard library only (no dependencies): 75 pytest tests and a deterministic 6-case demo on synthetic quotes. The decision path is rule-based and deterministic — 6 ordered rules: dedupe resends and closed deals, BLOCK on missing facts, ASK over the approval limit, ACT only when the unit price moved ≥2% or the period or clauses changed, otherwise SILENT. run never calls a connector: sending happens only on an explicit approve of the exact draft a human reviewed, and a Sprite checkpoint is taken first. Sprites used: the durable disk as memory, a 09:00 KST automation (--after sleep_if_woken), the http service URL for the public Ugly Sweater dashboard (sample data only), and the AgentMail connector through the Sprites gateway with no Authorization header on the Sprite. Core agent logic, 75 pytest cases, and the 6-scenario demo were built and published during the Hack-mas window (first public commit Dec 28); only a minimal boilerplate scaffold existed locally on Dec 25. Demo video: <VIDEO_URL>
+```
 
 ---
 

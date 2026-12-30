@@ -4,6 +4,9 @@
 > when nothing material changed, and only rings the bell — through a **Sprites connector** — when
 > the numbers are actually different.
 
+**Demo:** live dashboard — `<DEMO_URL>` (public-safe mode: `RENEWAL_ELF_PUBLIC=1`, `/state.json` → 404,
+`/` 200 · `/healthz` 200) · **90-second backup video** — `<VIDEO_URL>`
+
 **Hack-mas 2026 (Fly.io) entry — window: 2026-12-26 17:00 KST – 2027-01-01 23:59 PST.**
 **In-window build & verification (2026-12-26, inside the Hack-mas window):** public-safe dashboard mode
 (`RENEWAL_ELF_PUBLIC=1` → `/state.json` returns 404, "sample data only" footer notice) plus its unit
