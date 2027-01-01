@@ -4,15 +4,18 @@
 > when nothing material changed, and only rings the bell — through a **Sprites connector** — when
 > the numbers are actually different.
 
-**Demo:** live dashboard — `<DEMO_URL>` (public-safe mode: `RENEWAL_ELF_PUBLIC=1`, `/state.json` → 404,
-`/` 200 · `/healthz` 200) · **90-second backup video** — `<VIDEO_URL>`
+**Demo:** live dashboard — **https://renewal-elf-caxbc.sprites.app** (public-safe mode: `RENEWAL_ELF_PUBLIC=1`,
+`/state.json` → 404, `/` 200 · `/healthz` 200)
 
 **Hack-mas 2026 (Fly.io) entry — window: 2026-12-26 17:00 KST – 2027-01-01 23:59 PST.**
-**In-window build & verification (2026-12-26, inside the Hack-mas window):** public-safe dashboard mode
+**In-window build & verification (inside the Hack-mas window):** public-safe dashboard mode
 (`RENEWAL_ELF_PUBLIC=1` → `/state.json` returns 404, "sample data only" footer notice) plus its unit
-tests, then the full re-run — **75 pytest passed**, `demo` **6/6 PASS**.
+tests, then the full re-run — **75 pytest passed**, `demo` **6/6 PASS**. The Sprite went live on
+**2027-01-01** at `https://renewal-elf-caxbc.sprites.app` (`/` 200 · `/healthz` 200 · `/state.json` 404).
 **Build disclosure:** the core scaffold was written locally on 2026-12-25, before the window opened;
-the first public commit, the Sprite deployment and the live connector call happen inside the window.
+the first public commit is **2026-12-28**, the live Sprite deployment is **2027-01-01**, and the live
+Sprites connector call has not been executed yet (the connector path is covered only by the local
+simulated-gateway tests).
 
 A personal agent that **runs on a Fly.io Sprite** and **uses one real Sprites connector** through the
 Sprites gateway (`sprite.internal/v1/gateway/...`, no Authorization header on the Sprite):
@@ -205,8 +208,9 @@ fly sprites services register -o <org> -s renewal-elf http --port 8080 -- \
   vendors (공급사 / 견적일 / 품목 / 월 단가 / 계약기간 / 특약사항); anything else is **BLOCK**, never guessed.
 - No email *ingest* yet: quotes are dropped into `inbox/` (a later step could list AgentMail inbox
   messages via the same connector).
-- The live connector path is coded and unit-tested against a fake opener, but **live verification
-  needs a Fly.io account + an AgentMail key** (both are human steps; not done in this offline build).
+- The live connector path is coded and unit-tested against a fake opener, but **the live connector
+  call has not been executed yet**: it needs the AgentMail connector bound to the Sprite, and gateway
+  calls only work from inside the running Sprite (a laptop/CI request gets `401`).
 - Rule update (2026-12-28): "you can submit multiple projects" — each project needs its own submission form. This repo is one Hack-mas submission.
 
 ## Lineage & license
@@ -216,7 +220,7 @@ from our earlier MIT `RenewalKeeper` (the 2026 LangChain hackathon entry) — ne
 connector gateway client, dashboard and demo.
 
 **Build disclosure (Hack-mas rule: "your project must be built during Hack-mas"):** the core scaffold
-was written locally on 2026-12-25; the in-window work — public-safe dashboard mode, the extra security
-tests, the re-verification (75 passed, 6/6 demo) and this README — was completed on 2026-12-26 after
-the window opened (Dec 26 17:00 KST), and the first public commit lands inside the window
-(Dec 26 17:00 KST – Jan 2 16:59 KST).
+was written locally on 2026-12-25, before the window opened (Dec 26 17:00 KST); the in-window work —
+public-safe dashboard mode, the extra security tests, the full re-verification (75 passed, 6/6 demo),
+the live Sprite deployment (2027-01-01) and this README — was done inside the window, starting with the
+first public commit on 2026-12-28 (window closes Jan 2 16:59 KST).
