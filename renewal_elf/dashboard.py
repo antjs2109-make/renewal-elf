@@ -186,41 +186,40 @@ def make_handler(home: str | Path, public: bool | None = None, bind_host: str | 
     public_mode = is_public_mode(bind_host) if public is None else bool(public)
 
     class Handler(BaseHTTPRequestHandler):
-        def _not_found(self) -> None:
-            self.send_response(404)
-            self.send_header("Content-Type", "text/plain; charset=utf-8")
-            self.send_header("Content-Length", "10")
+        def _send(self, status: int, content_type: str, body: bytes, *, cache: str | None = None) -> None:
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            if cache:
+                self.send_header("Cache-Control", cache)
             self.end_headers()
-            self.wfile.write(b"not found\n")
+            if self.command != "HEAD":
+                self.wfile.write(body)
+
+        def _not_found(self) -> None:
+            self._send(404, "text/plain; charset=utf-8", b"not found\n")
 
         def do_GET(self):  # noqa: N802 - http.server API
+            self._handle()
+
+        def do_HEAD(self):  # noqa: N802 - http.server API
+            self._handle()
+
+        def _handle(self) -> None:
             path = self.path.split("?", 1)[0]
             if path in ("/", "/index.html"):
                 body = render_dashboard(home_path, public=public_mode).encode("utf-8")
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.send_header("Cache-Control", "no-store")
-                self.end_headers()
-                self.wfile.write(body)
+                self._send(200, "text/html; charset=utf-8", body, cache="no-store")
             elif path == "/healthz":
                 body = json.dumps({"ok": True}).encode("utf-8")
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
+                self._send(200, "application/json", body)
             elif path == "/state.json":
                 if public_mode:
                     self._not_found()
                     return
                 store = StateStore(home_path)
                 body = json.dumps(store.load(), ensure_ascii=False, sort_keys=True).encode("utf-8")
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
+                self._send(200, "application/json; charset=utf-8", body)
             else:
                 self._not_found()
 
